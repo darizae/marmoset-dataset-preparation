@@ -7,8 +7,8 @@ export default defineConfig({
     build: {
         rollupOptions: {
             output: {
-                manualChunks: {
-                    plotly: ['plotly.js-dist-min', 'react-plotly.js']
+                manualChunks(id) {
+                    if (/node_modules\/(?:plotly\.js(?:-dist-min)?|react-plotly\.js)\//.test(id)) return 'plotly';
                 }
             }
         }
